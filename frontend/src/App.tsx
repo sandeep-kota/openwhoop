@@ -150,7 +150,7 @@ export default function App() {
           background: 'linear-gradient(90deg, transparent, rgba(0,229,160,0.4), rgba(77,159,255,0.3), transparent)',
         }} />
 
-        <div className="max-w-7xl mx-auto px-4 py-3 flex items-center gap-4">
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 py-2.5 sm:py-3 flex items-center gap-2 sm:gap-4">
           {/* Logo */}
           <div className="flex items-center gap-2.5 mr-4">
             <div style={{ position: 'relative', width: 24, height: 24 }}>
@@ -181,9 +181,9 @@ export default function App() {
             </span>
           </div>
 
-          {/* Data source badge */}
+          {/* Data source badge — hidden on mobile */}
           {dataSource && (
-            <span style={{
+            <span className="hidden sm:inline" style={{
               fontFamily: 'Share Tech Mono, monospace',
               fontSize: '0.65rem',
               letterSpacing: '0.1em',
@@ -197,7 +197,7 @@ export default function App() {
             </span>
           )}
 
-          {/* Backend status */}
+          {/* Backend status — dot only on mobile */}
           <span style={{
             fontFamily: 'Share Tech Mono, monospace',
             fontSize: '0.62rem',
@@ -208,7 +208,8 @@ export default function App() {
             color: backendStatus ? '#00e5a0' : '#5a5a7a',
             background: backendStatus ? 'rgba(0,229,160,0.06)' : 'transparent',
           }}>
-            {backendStatus ? '● BACKEND' : '○ OFFLINE'}
+            <span className="sm:hidden">{backendStatus ? '●' : '○'}</span>
+            <span className="hidden sm:inline">{backendStatus ? '● BACKEND' : '○ OFFLINE'}</span>
           </span>
 
           <div style={{ flex: 1 }} />
@@ -258,7 +259,7 @@ export default function App() {
       </header>
 
       {/* ── Main ──────────────────────────────────── */}
-      <main className="max-w-7xl mx-auto px-4 py-6" style={{ position: 'relative', zIndex: 1 }}>
+      <main className="max-w-7xl mx-auto px-3 sm:px-4 py-4 sm:py-6" style={{ position: 'relative', zIndex: 1 }}>
         {isLoading && (
           <div className="flex items-center justify-center py-24">
             <div className="text-center space-y-4">

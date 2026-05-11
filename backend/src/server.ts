@@ -20,8 +20,7 @@ app.use(helmet({ contentSecurityPolicy: false }))
 // ── CORS — allow frontend dev server + HAE app (same LAN) ────────────────────
 app.use(cors({
   origin: (origin, cb) => {
-    // Allow: no-origin (HAE app, curl), frontend dev, same host
-    if (!origin || origin === FRONTEND_ORIGIN || origin.startsWith('http://localhost')) {
+    if (!origin || origin === FRONTEND_ORIGIN || origin.startsWith('http://localhost') || origin.startsWith('http://192.168.') || origin.startsWith('http://10.') || origin.startsWith('http://172.')) {
       cb(null, true)
     } else {
       cb(new Error(`CORS: origin ${origin} not allowed`))

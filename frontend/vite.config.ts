@@ -25,6 +25,7 @@ export default defineConfig({
     alias: { '@': '/src' },
   },
   server: {
+    host: true,
     proxy: {
       '/api/metrics': { target: 'http://localhost:3001', rewrite: path => path.replace('/api/metrics', '/metrics'), changeOrigin: true },
       '/api/health':  { target: 'http://localhost:3001', rewrite: path => path.replace('/api/health', '/health'), changeOrigin: true },
